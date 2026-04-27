@@ -1,0 +1,359 @@
+/* --- Grundinställningar för hela sidan --- */
+body {
+  background-color: #1a1a1a;   /* Mörk bakgrund */
+  color: white;                 /* Vit text */
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* --- HEADER (överst på sidan) --- */
+#header {
+  background-color: #111111;
+  border-bottom: 3px solid gold;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#header h1 {
+  color: gold;
+  font-size: 28px;
+  margin: 0;
+}
+
+#header p {
+  color: gray;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Varukorgsknappen i headern */
+#header button {
+  background-color: gold;
+  color: black;
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: auto;   /* Skjuter knappen till höger */
+}
+
+#header button:hover {
+  background-color: #e6c200;
+}
+
+
+/* --- SIDA (reklam + produkter + kategorier bredvid varandra) --- */
+#sida {
+  display: flex;   /* Lägger elementen bredvid varandra */
+  min-height: calc(100vh - 70px);
+}
+
+
+/* --- VÄNSTER: REKLAM --- */
+#reklam {
+  width: 90px;
+  background-color: #111;
+  border-right: 1px solid #333;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;   /* Staplar reklamboxarna vertikalt */
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: gray;
+  text-align: center;
+}
+
+.reklambox {
+  background-color: #222;
+  border: 1px solid #333;
+  padding: 8px 4px;
+  width: 70px;
+  font-size: 10px;
+  color: gray;
+  text-align: center;
+}
+
+
+/* --- MITTEN: PRODUKTER --- */
+#produkter {
+  flex: 1;   /* Tar upp all plats i mitten */
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* --- SÖKFÄLT OCH SORTERING --- */
+#sokfalt {
+  display: flex;
+  gap: 8px;
+}
+
+#sokfalt input {
+  flex: 1;
+  background-color: #222;
+  border: 1px solid #444;
+  color: white;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+#sokfalt input::placeholder {
+  color: #555;
+}
+
+#sokfalt select {
+  background-color: #222;
+  border: 1px solid #444;
+  color: gray;
+  padding: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+
+/* --- PRODUKTRUTNÄTET --- */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 produkter per rad */
+  gap: 12px;
+}
+
+
+/* --- ETT PRODUKTKORT --- */
+.kort {
+  background-color: #222;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+.kort:hover {
+  border-color: gold;
+}
+
+/* Bilden på produktkortet */
+.kort img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;    /* Bilden fyller ytan utan att sträckas */
+  display: block;
+  background-color: #333;   /* Grå bakgrund om bilden saknas */
+}
+
+/* Text och knapp under bilden */
+.kort-info {
+  padding: 8px;
+}
+
+.kort-info p {
+  font-size: 11px;
+  color: #ccc;
+  margin: 0 0 4px 0;
+}
+
+.kort-pris {
+  font-size: 14px;
+  color: gold;
+  margin: 4px 0 6px 0;
+}
+
+/* Lägga-till-knapp */
+.kort button {
+  background-color: transparent;
+  border: 1px solid #444;
+  color: gray;
+  font-size: 10px;
+  padding: 4px 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.kort button:hover {
+  border-color: gold;
+  color: gold;
+}
+
+
+/* --- HÖGER: KATEGORIER --- */
+#kategorier {
+  width: 110px;
+  background-color: #111;
+  border-left: 1px solid #333;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;   /* Knapparna staplas vertikalt */
+  gap: 4px;
+  font-size: 11px;
+  color: gray;
+}
+
+#kategorier p {
+  margin: 0 0 6px 0;
+  font-size: 10px;
+  color: #555;
+}
+
+/* Kategoriknapparna */
+#kategorier button {
+  background-color: transparent;
+  border: none;
+  border-left: 2px solid #333;
+  color: gray;
+  font-size: 10px;
+  padding: 5px 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#kategorier button:hover {
+  border-left-color: gold;
+  color: gold;
+}
+
+/* Den valda kategorin */
+#kategorier button.vald {
+  border-left-color: gold;
+  color: gold;
+}
+
+
+/* --- VARUKORG (hela bakgrunden som täcker sidan) --- */
+#varukorg {
+  position: fixed;     /* Sitter fast även om man scrollar */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);   /* Halvtransparent mörk bakgrund */
+  z-index: 999;        /* Ligga ovanpå allt annat */
+}
+
+/* Själva varukorgs-panelen (höger sida) */
+#varukorg-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100%;
+  background-color: #111;
+  border-left: 2px solid gold;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+#varukorg-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#varukorg-topp h2 {
+  color: gold;
+  margin: 0;
+}
+
+#varukorg-topp button {
+  background: transparent;
+  border: 1px solid #444;
+  color: gray;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#varukorg-topp button:hover {
+  border-color: gold;
+  color: gold;
+}
+
+/* En rad i varukorgen */
+.varukorg-rad {
+  background-color: #222;
+  border: 1px solid #333;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.varukorg-rad img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  background-color: #333;
+}
+
+.varukorg-rad p {
+  margin: 0;
+  font-size: 11px;
+  color: #ccc;
+  flex: 1;
+}
+
+.varukorg-rad span {
+  color: gold;
+  font-size: 12px;
+}
+
+/* Ta bort-knapp i varukorgen */
+.ta-bort {
+  background: transparent;
+  border: none;
+  color: #555;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.ta-bort:hover {
+  color: red;
+}
+
+/* Totalpriset */
+#totalpris {
+  font-size: 15px;
+  color: gold;
+  margin-top: auto;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+/* Kassaknappen */
+#kassa-knapp {
+  background-color: gold;
+  color: black;
+  border: none;
+  padding: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+}
+
+#kassa-knapp:hover {
+  background-color: #e6c200;
+}
+
+
+/* --- POPUP (dyker upp när man lägger till något) --- */
+#popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: green;
+  color: white;
+  padding: 10px 20px;
+  font-size: 13px;
+  display: none;   /* Gömd från början */
+  z-index: 9999;
+}
+
+

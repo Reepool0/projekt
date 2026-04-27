@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Patch Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- RUBRIK LÄNGST UPP -->
+  <div id="header">
+    <h1>TACTICAL PATCHES</h1>
+    <p>Märken för polis och militär</p>
+    <button onclick="oppnaVarukorg()">Varukorg (<span id="antal">0</span>)</button>
+  </div>
+
+  <!-- HELA SIDAN (reklam till vänster, produkter i mitten, kategorier till höger) -->
+  <div id="sida">
+
+    <!-- VÄNSTER: REKLAM -->
+    <div id="reklam">
+      <p><b>REKLAM</b></p>
+
+      <div class="reklambox">
+        <p>⭐ NYA PRODUKTER</p>
+      </div>
+
+      <div class="reklambox">
+        <p>🚚 FRI FRAKT över 500kr</p>
+      </div>
+
+      <div class="reklambox">
+        <p>🎖️ PREMIUM KVALITET</p>
+      </div>
+    </div>
+
+    <!-- MITTEN: SÖK + PRODUKTER -->
+    <div id="produkter">
+
+      <!-- Sökfält och sortering -->
+      <div id="sokfalt">
+        <input type="text" id="sok" placeholder="Sök patch..." oninput="visaProdukter()">
+        <select id="sortera" onchange="visaProdukter()">
+          <option value="">Sortera</option>
+          <option value="billigast">Billigast först</option>
+          <option value="dyrast">Dyrast först</option>
+          <option value="namn">Namn A-Z</option>
+        </select>
+      </div>
+
+      <!-- Produkterna visas här av JavaScript -->
+      <div id="grid"></div>
+
+    </div>
+
+    <!-- HÖGER: KATEGORIER -->
+    <div id="kategorier">
+      <p><b>KATEGORIER</b></p>
+      <button onclick="byttKategori('alla', this)">Alla</button>
+      <button onclick="byttKategori('polis', this)">Polis</button>
+      <button onclick="byttKategori('militär', this)">Militär</button>
+      <button onclick="byttKategori('taktisk', this)">Taktisk</button>
+      <button onclick="byttKategori('rang', this)">Rang</button>
+      <button onclick="byttKategori('nation', this)">Land</button>
+      <button onclick="byttKategori('special', this)">Special</button>
+      <button onclick="byttKategori('anpassad', this)">Anpassad</button>
+    </div>
+
+  </div>
+
+  <!-- VARUKORG (visas när man klickar på varukorgsknappen) -->
+  <div id="varukorg" style="display:none;">
+    <div id="varukorg-panel">
+      <div id="varukorg-topp">
+        <h2>Varukorg</h2>
+        <button onclick="stangVarukorg()">Stäng ✕</button>
+      </div>
+      <div id="varukorg-lista">
+        <!-- Produkterna i varukorgen visas här -->
+      </div>
+      <p id="totalpris"></p>
+      <button id="kassa-knapp" onclick="alert('Tack för din beställning! 🎖️')">Gå till kassan</button>
+    </div>
+  </div>
+
+  <!-- Liten grön popup som dyker upp när man lägger till en produkt -->
+  <div id="popup">Lagd i varukorgen!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
