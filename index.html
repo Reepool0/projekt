@@ -11,7 +11,7 @@
   <div id="header">
     <h1>TACTICAL PATCHES</h1>
     <p>Märken för polis och militär</p>
-    <button onclick="oppnaVarukorg()">Varukorg (<span id="antal">0</span>)</button>
+    <button type="button" onclick="oppnaVarukorg()">Varukorg (<span id="antal">0</span>)</button>
   </div>
 
   <!-- HELA SIDAN (reklam till vänster, produkter i mitten, kategorier till höger) -->
@@ -56,14 +56,14 @@
     <!-- HÖGER: KATEGORIER -->
     <div id="kategorier">
       <p><b>KATEGORIER</b></p>
-      <button onclick="byttKategori('alla', this)">Alla</button>
-      <button onclick="byttKategori('polis', this)">Polis</button>
-      <button onclick="byttKategori('militär', this)">Militär</button>
-      <button onclick="byttKategori('taktisk', this)">Taktisk</button>
-      <button onclick="byttKategori('rang', this)">Rang</button>
-      <button onclick="byttKategori('nation', this)">Land</button>
-      <button onclick="byttKategori('special', this)">Special</button>
-      <button onclick="byttKategori('anpassad', this)">Anpassad</button>
+      <button type="button" onclick="byttKategori('alla', this)">Alla</button>
+      <button type="button" onclick="byttKategori('polis', this)">Polis</button>
+      <button type="button" onclick="byttKategori('taktisk', this)">Taktisk</button>
+      <button type="button" onclick="byttKategori('militär', this)">Militär</button>
+      <button type="button" onclick="byttKategori('rang', this)">Rang</button>
+      <button type="button" onclick="byttKategori('nation', this)">Land</button>
+      <button type="button" onclick="byttKategori('special', this)">Special</button>
+      <button type="button" onclick="byttKategori('anpassad', this)">Anpassad</button>
     </div>
 
   </div>
@@ -73,13 +73,13 @@
     <div id="varukorg-panel">
       <div id="varukorg-topp">
         <h2>Varukorg</h2>
-        <button onclick="stangVarukorg()">Stäng ✕</button>
+        <button type="button" onclick="stangVarukorg()">Stäng ✕</button>
       </div>
       <div id="varukorg-lista">
         <!-- Produkterna i varukorgen visas här -->
       </div>
       <p id="totalpris"></p>
-      <button id="kassa-knapp" onclick="alert('Tack för din beställning! 🎖️')">Gå till kassan</button>
+      <button type="button" id="kassa-knapp" onclick="alert('Tack för din beställning! 🎖️')">Gå till kassan</button>
     </div>
   </div>
 
